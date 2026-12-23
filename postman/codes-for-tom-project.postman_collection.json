@@ -1,0 +1,406 @@
+{
+  "info": {
+    "name": "Codes For Tom - Real-Time Chat Backend",
+    "_postman_id": "a7c2e1f0-4b8d-4e9a-9f11-1234567890ab",
+    "description": "Complete Postman collection for Auth, 1:1 Chats, Group Chats, Messages, Read Receipts, and Last Seen APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "userBToken", "value": "" },
+    { "key": "userAId", "value": "11111111-1111-4111-8111-111111111111" },
+    { "key": "userBId", "value": "22222222-2222-4222-8222-222222222222" },
+    { "key": "userCId", "value": "33333333-3333-4333-8333-333333333333" },
+    { "key": "chatId", "value": "44444444-4444-4444-8444-444444444444" },
+    { "key": "groupChatId", "value": "55555555-5555-4555-8555-555555555555" },
+    { "key": "messageId", "value": "66666666-6666-4666-8666-666666666666" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth & Users",
+      "item": [
+        {
+          "name": "Signup User A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) pm.collectionVariables.set('token', json.data.token);",
+                  "if (json?.data?.user?.id) pm.collectionVariables.set('userAId', json.data.user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Johnson\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Signup User B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) pm.collectionVariables.set('userBToken', json.data.token);",
+                  "if (json?.data?.user?.id) pm.collectionVariables.set('userBId', json.data.user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bob Smith\",\n  \"email\": \"bob@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Login User A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) pm.collectionVariables.set('token', json.data.token);",
+                  "if (json?.data?.user?.id) pm.collectionVariables.set('userAId', json.data.user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "List Users (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/user?limit=20&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["user"],
+              "query": [
+                { "key": "limit", "value": "20" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1-1 Chat & User Chats",
+      "item": [
+        {
+          "name": "1. Create or Get 1:1 Chat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.chatId) pm.collectionVariables.set('chatId', json.chatId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userAId\": \"{{userAId}}\",\n  \"userBId\": \"{{userBId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "create"]
+            }
+          }
+        },
+        {
+          "name": "6. List User Chats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/user/{{userAId}}/chats",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "{{userAId}}", "chats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messages, Read Receipts & Last Seen",
+      "item": [
+        {
+          "name": "2. Send Message",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.message?.id) pm.collectionVariables.set('messageId', json.data.message.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"senderId\": \"{{userAId}}\",\n  \"text\": \"Hey Bob, how is the project going?\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat/{{chatId}}/message/send",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "{{chatId}}", "message", "send"]
+            }
+          }
+        },
+        {
+          "name": "3. Get Messages (Ordered by Timestamp)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chat/{{chatId}}/messages?limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "{{chatId}}", "messages"],
+              "query": [
+                { "key": "limit", "value": "50" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. Mark Message Read (as User B)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{userBToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userBId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat/{{chatId}}/message/{{messageId}}/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "{{chatId}}", "message", "{{messageId}}", "read"]
+            }
+          }
+        },
+        {
+          "name": "5. Update Last Seen Message (as User B)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{userBToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userBId}}\",\n  \"messageId\": \"{{messageId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat/{{chatId}}/lastseen",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "{{chatId}}", "lastseen"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bonus - Group Chats & Message Edit/Delete",
+      "item": [
+        {
+          "name": "Create Group Chat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.chatId) pm.collectionVariables.set('groupChatId', json.chatId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Backend Engineering Team\",\n  \"memberIds\": [\"{{userBId}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat/group",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "group"]
+            }
+          }
+        },
+        {
+          "name": "Add Group Members",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberIds\": [\"{{userCId}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat/{{groupChatId}}/members",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "{{groupChatId}}", "members"]
+            }
+          }
+        },
+        {
+          "name": "Remove Group Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chat/{{groupChatId}}/members/{{userBId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "{{groupChatId}}", "members", "{{userBId}}"]
+            }
+          }
+        },
+        {
+          "name": "Edit Message",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Hey Bob, updated message text!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat/{{chatId}}/message/{{messageId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "{{chatId}}", "message", "{{messageId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Message (Soft Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chat/{{chatId}}/message/{{messageId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["chat", "{{chatId}}", "message", "{{messageId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
